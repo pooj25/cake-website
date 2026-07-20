@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #fff8e1; margin: 0; padding: 0;
+    }
+    .container {
+      max-width: 600px; margin: 50px auto; background: #fff3e0;
+      padding: 30px; border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 { text-align: center; color: #5d4037; }
+    .form-group { margin-bottom: 15px; }
+    label { font-weight: bold; color: #4e342e; display: block; margin-bottom: 5px; }
+    input, textarea {
+      width: 100%; padding: 10px; font-size: 16px;
+      border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box;
+    }
+    .error { color: red; font-size: 14px; }
+    button {
+      background: #6d4c41; color: #fff; border: none;
+      padding: 10px 20px; font-size: 16px; border-radius: 8px; cursor: pointer;
+    }
+    button:hover { background: #5d4037; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Contact Us</h1>
+    <form id="contactForm">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="name">
+        <div class="error" id="nameError"></div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email">
+        <div class="error" id="emailError"></div>
+      </div>
+      <div class="form-group">
+        <label>Mobile</label>
+        <input type="text" id="mobile">
+        <div class="error" id="mobileError"></div>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="message" rows="4"></textarea>
+        <div class="error" id="messageError"></div>
+      </div>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+      const name = document.getElementById("name");
+      const email = document.getElementById("email");
+      const mobile = document.getElementById("mobile");
+      const message = document.getElementById("message");
+      const nameErr = document.getElementById("nameError");
+      const emailErr = document.getElementById("emailError");
+      const mobileErr = document.getElementById("mobileError");
+      const messageErr = document.getElementById("messageError");
+      nameErr.textContent = emailErr.textContent = mobileErr.textContent = messageErr.textContent = "";
+      if (name.value.trim() === "") {
+        nameErr.textContent = "Enter your name";
+        valid = false;
+      }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) {
+        emailErr.textContent = "Enter a valid email";
+        valid = false;
+      }
+      if (!/^[6-9]\d{9}$/.test(mobile.value.trim())) {
+        mobileErr.textContent = "Enter a valid 10-digit number";
+        valid = false;
+      }
+      if (message.value.trim() === "") {
+        messageErr.textContent = "Enter a message";
+        valid = false;
+      }
+      if (valid) {
+        alert("Form submitted successfully!");
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>
